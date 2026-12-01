@@ -1,4 +1,20 @@
-# Journal (يوميات)
+<p align="center">
+  <img src="docs/store/icon-512.png" width="128" alt="Journal app icon">
+</p>
+
+<h1 align="center">Journal (يوميات)</h1>
+
+<p align="center">A private, offline journal for Android, in Arabic and English.</p>
+
+<table align="center">
+  <tr>
+    <td><img src="docs/store/screenshots/03-home.jpg" width="220" alt="Home with recent entries"></td>
+    <td><img src="docs/store/screenshots/02-calendar.jpg" width="220" alt="Calendar with mood markers"></td>
+    <td><img src="docs/store/screenshots/01-editor.jpg" width="220" alt="Entry editor with the add sheet"></td>
+  </tr>
+</table>
+
+The screenshots use invented sample entries.
 
 An offline Android journal app. Package `com.temzit.journal`, Arabic (RTL) and English (LTR) UI, phone and tablet layouts.
 
