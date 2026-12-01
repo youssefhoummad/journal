@@ -21,7 +21,8 @@ adb push prefs.xml /data/local/tmp/settings.xml
 adb shell run-as $PKG mkdir -p shared_prefs
 adb shell run-as $PKG cp /data/local/tmp/settings.xml shared_prefs/settings.xml
 adb shell settings put system accelerometer_rotation 0
-adb shell settings put system user_rotation $R0
+rotate() { adb shell settings put system accelerometer_rotation 0; adb shell wm user-rotation lock $1 || true; adb shell settings put system user_rotation $1; sleep 4; adb shell dumpsys window displays | grep -m2 -iE 'mCurrentRotation|rotation=' || true; }
+rotate $R0
 
 adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1
 sleep 8
@@ -49,8 +50,7 @@ tap tabSettings; shot 11_settings
 tap tabHome; shot 12_home
 
 # rotation: phones must stay portrait, tablets may rotate
-adb shell settings put system user_rotation $R1
-sleep 4
+rotate $R1
 shot 13_rotated_home
 tap tabCalendar; shot 14_rotated_calendar
 tap tabSettings; shot 15_rotated_settings
@@ -64,6 +64,5 @@ else
   python3 ci/dims.py shots/13_rotated_home.png landscape
   python3 ci/dims.py shots/14_rotated_calendar.png landscape
 fi
-adb shell settings put system user_rotation $R0
-sleep 3
+rotate $R0
 tap tabSearch; sleep 1; shot 10_search
