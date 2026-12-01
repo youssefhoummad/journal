@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="people_title">People</string>
+    <string name="people_sub">People you mention with @(name)</string>
+    <string name="tags_title">Tags</string>
+    <string name="tags_sub">Tags you write as #some_topic</string>
+    <string name="mention_rename">Rename</string>
+    <string name="mention_merge">Merge into…</string>
+    <string name="mention_hint_person">Person name</string>
+    <string name="mention_hint_tag">Tag name</string>
+    <string name="mention_exists">That name already exists. Use merge to combine them.</string>
+    <string name="mention_invalid">Invalid name</string>
+    <string name="mention_empty_people">No people yet. Type @(name) in an entry or add one here.</string>
+    <string name="mention_empty_tags">No tags yet. Type #some_topic and a space in an entry or add one here.</string>
+    <string name="mention_delete_person">“%1$s” will be removed from the list and its mentions become plain text (the name only).</string>
+    <string name="mention_delete_tag">The tag “%1$s” will be removed from the list and its mentions become plain text without the tag mark.</string>
+    <string name="mention_merge_into">Merge “%1$s” into:</string>
+    <string name="mention_merge_none">Nothing else to merge with.</string>
+    <string name="mention_entries_empty">No entries with this name.</string>
+</resources>

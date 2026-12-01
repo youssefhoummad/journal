@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="window_bg">#F6F6F4</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="editor_bg">#FFFFFF</color>
+    <color name="popup_bg">#FFFFFF</color>
+    <color name="sheet_bg">#FFFFFF</color>
+    <color name="text_main">#3A382F</color>
+    <color name="title_text">#2E2C24</color>
+    <color name="text_secondary">#7A766A</color>
+    <color name="text_faint">#A8A396</color>
+    <color name="divider">#123A382F</color>
+    <color name="accent_sage">#5F53F2</color>
+    <color name="accent_sage_dark">#4738D6</color>
+    <color name="chip_bg">#ECECEA</color>
+    <color name="chip_bg_sel">#5F53F2</color>
+    <color name="chip_text">#5A564A</color>
+    <color name="chip_text_sel">#FFFFFF</color>
+    <color name="tab_icon_bg">#5F53F2</color>
+    <color name="icon_main">#4A473D</color>
+    <color name="selection_hi">#DEDAFD</color>
+    <color name="red_record">#C0524A</color>
+    <color name="quote_card_bg">#ECEAFD</color>
+    <color name="badge_bg">#ECECEA</color>
+    <color name="ic_launcher_background">#7A6FC9</color>
+</resources>

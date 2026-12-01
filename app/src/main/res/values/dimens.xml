@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- shared sizes -->
+    <dimen name="list_bottom_pad">112dp</dimen>
+    <dimen name="cal_bottom_pad">124dp</dimen>
+    <dimen name="settings_bottom_pad">120dp</dimen>
+    <dimen name="title_top_pad">18dp</dimen>
+    <dimen name="top_bar_h">56dp</dimen>
+    <dimen name="editor_toolbar_h">54dp</dimen>
+    <dimen name="view_actions_h">58dp</dimen>
+    <dimen name="page_pad">22dp</dimen>
+    <dimen name="view_pad">24dp</dimen>
+    <dimen name="cal_row_h">56dp</dimen>
+    <dimen name="content_max_w">0dp</dimen>
+    <dimen name="editor_max_w">0dp</dimen>
+    <dimen name="bottom_bar_w">0dp</dimen>
+</resources>

@@ -1,0 +1,66 @@
+#!/bin/bash
+# Runs on the CI host inside the emulator step. $1 = phone|tablet, $2 = ar|en
+set -ex
+DEV=$1; LANG_=$2; PKG=com.temzit.journal
+mkdir -p shots
+shot() { adb exec-out screencap -p > "shots/$1.png"; }
+tap() { python3 ci/tap.py "$@"; }
+
+adb install -r app-debug.apk
+# screenshots are blocked by FLAG_SECURE unless the app's own option is on: set it for the test only
+cat > prefs.xml <<XML
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="allow_shots" value="true" />
+    <string name="lang">${LANG_}</string>
+</map>
+XML
+adb push prefs.xml /data/local/tmp/settings.xml
+adb shell run-as $PKG mkdir -p shared_prefs
+adb shell run-as $PKG cp /data/local/tmp/settings.xml shared_prefs/settings.xml
+adb shell settings put system accelerometer_rotation 0
+adb shell settings put system user_rotation 0
+
+adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1
+sleep 8
+shot 01_intro_p1
+tap btnNext; shot 02_intro_p2
+tap btnNext; shot 03_intro_p3
+tap btnNext; shot 04_intro_setup
+tap btnNext; sleep 3
+shot 05_home_empty
+
+tap fab; sleep 2
+shot 06_editor
+tap editTitle
+adb shell input text 'Morning%swalk'
+sleep 1
+adb shell input keyevent KEYCODE_BACK
+sleep 1
+shot 07_editor_typed
+tap btnDone || adb shell input keyevent KEYCODE_BACK
+sleep 3
+shot 08_after_save
+
+tap tabCalendar; shot 09_calendar
+tap tabSearch; shot 10_search
+tap tabSettings; shot 11_settings
+tap tabHome; shot 12_home
+
+# rotation: phones must stay portrait, tablets may rotate
+adb shell settings put system user_rotation 1
+sleep 4
+shot 13_rotated_home
+tap tabCalendar; shot 14_rotated_calendar
+tap tabSettings; shot 15_rotated_settings
+
+if [ "$DEV" = phone ]; then
+  python3 ci/dims.py shots/01_intro_p1.png portrait
+  python3 ci/dims.py shots/13_rotated_home.png portrait
+  python3 ci/dims.py shots/14_rotated_calendar.png portrait
+else
+  python3 ci/dims.py shots/12_home.png portrait
+  python3 ci/dims.py shots/13_rotated_home.png landscape
+  python3 ci/dims.py shots/14_rotated_calendar.png landscape
+fi
+adb shell settings put system user_rotation 0

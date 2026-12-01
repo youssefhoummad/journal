@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/window_bg" android:fitsSystemWindows="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical" android:paddingBottom="24dp">
+        <TextView android:id="@+id/btnSkip" android:layout_width="wrap_content" android:layout_height="48dp"
+            android:layout_gravity="end" android:gravity="center" android:minWidth="64dp"
+            android:paddingStart="20dp" android:paddingEnd="20dp" android:text="@string/onb_skip"
+            android:textColor="@color/accent_sage" android:textSize="15sp" android:textStyle="bold" />
+        <androidx.viewpager2.widget.ViewPager2 android:id="@+id/pager"
+            android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+        <LinearLayout android:id="@+id/dots" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal" android:orientation="horizontal"
+            android:layout_marginTop="12dp" android:layout_marginBottom="20dp" />
+        <Button android:id="@+id/btnNext" android:layout_width="match_parent" android:layout_height="54dp"
+            android:layout_marginStart="24dp" android:layout_marginEnd="24dp"
+            android:text="@string/onb_next" android:textColor="#FFFFFF" android:textSize="16.5sp"
+            android:backgroundTint="@color/accent_sage" />
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- People & tags feature strings (kept in their own file so the feature is easy to remove) -->
+<resources>
+    <string name="people_title">الأشخاص</string>
+    <string name="people_sub">الأشخاص الذين تذكرهم بـ @(الاسم)</string>
+    <string name="tags_title">الوسوم</string>
+    <string name="tags_sub">الوسوم التي تكتبها بـ #وسم_ما</string>
+    <string name="mention_rename">إعادة تسمية</string>
+    <string name="mention_merge">دمج مع…</string>
+    <string name="mention_hint_person">اسم الشخص</string>
+    <string name="mention_hint_tag">اسم الوسم</string>
+    <string name="mention_exists">هذا الاسم موجود مسبقاً. استخدم الدمج لضم الاثنين.</string>
+    <string name="mention_invalid">اسم غير صالح</string>
+    <string name="mention_empty_people">لا يوجد أشخاص بعد. اكتب @(اسم) داخل يومية أو أضف شخصاً من هنا.</string>
+    <string name="mention_empty_tags">لا توجد وسوم بعد. اكتب #وسم_ما ثم مسافة داخل يومية أو أضف وسماً من هنا.</string>
+    <string name="mention_delete_person">سيُحذف «%1$s» من القائمة، وتتحول إشاراته في اليوميات إلى نص عادي (الاسم فقط).</string>
+    <string name="mention_delete_tag">سيُحذف الوسم «%1$s» من القائمة، وتتحول إشاراته في اليوميات إلى نص عادي بلا علامة الوسم.</string>
+    <string name="mention_merge_into">دمج «%1$s» مع:</string>
+    <string name="mention_merge_none">لا يوجد عنصر آخر للدمج معه.</string>
+    <string name="mention_entries_empty">لا توجد يوميات بهذا الاسم.</string>
+</resources>

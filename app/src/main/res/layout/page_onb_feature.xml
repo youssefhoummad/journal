@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center"
+    android:paddingStart="24dp" android:paddingEnd="24dp">
+    <FrameLayout android:layout_width="160dp" android:layout_height="160dp" android:background="@drawable/onb_tile">
+        <ImageView android:id="@+id/onbIcon" android:layout_width="84dp" android:layout_height="84dp"
+            android:layout_gravity="center" android:importantForAccessibility="no" />
+    </FrameLayout>
+    <TextView android:id="@+id/onbTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="40dp" android:gravity="center" android:textColor="@color/title_text"
+        android:textSize="30sp" android:textStyle="bold" />
+    <TextView android:id="@+id/onbBody" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="16dp" android:gravity="center" android:textColor="@color/text_secondary"
+        android:textSize="16sp" android:lineSpacingMultiplier="1.3" />
+</LinearLayout>

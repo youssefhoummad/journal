@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="content_max_w">640dp</dimen>
+    <dimen name="editor_max_w">700dp</dimen>
+    <dimen name="bottom_bar_w">520dp</dimen>
+</resources>
