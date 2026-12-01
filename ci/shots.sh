@@ -3,7 +3,7 @@
 set -ex
 DEV=$1; LANG_=$2; PKG=com.temzit.journal
 mkdir -p shots
-# portrait-native devices (pixel_6, Nexus 9): start at rotation 0, then ask for rotation 1 (landscape). Phones must refuse; tablets must follow.
+# Start at rotation 0, then ask for rotation 1. The phone (portrait at 0) must stay portrait; the tablet (Nexus 9, landscape at 0) must follow into portrait.
 R0=0; R1=1
 shot() { adb exec-out screencap -p > "shots/$1.png"; }
 tap() { python3 ci/tap.py "$@"; }
@@ -60,9 +60,10 @@ if [ "$DEV" = phone ]; then
   python3 ci/dims.py shots/13_rotated_home.png portrait
   python3 ci/dims.py shots/14_rotated_calendar.png portrait
 else
-  python3 ci/dims.py shots/12_home.png portrait
-  python3 ci/dims.py shots/13_rotated_home.png landscape
-  python3 ci/dims.py shots/14_rotated_calendar.png landscape
+  # Nexus 9 is landscape at rotation 0: the tablet must follow the rotation request to portrait
+  python3 ci/dims.py shots/12_home.png landscape
+  python3 ci/dims.py shots/13_rotated_home.png portrait
+  python3 ci/dims.py shots/14_rotated_calendar.png portrait
 fi
 rotate $R0
 tap tabSearch; sleep 1; shot 10_search
