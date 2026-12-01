@@ -3,8 +3,8 @@
 set -ex
 DEV=$1; LANG_=$2; PKG=com.temzit.journal
 mkdir -p shots
-# Pixel C is landscape at rotation 0: tablets start in portrait (1) and rotate to landscape (0); phones start at 0 and are asked to rotate to 1
-if [ "$DEV" = tablet ]; then R0=1; R1=0; else R0=0; R1=1; fi
+# portrait-native devices (pixel_6, Nexus 9): start at rotation 0, then ask for rotation 1 (landscape). Phones must refuse; tablets must follow.
+R0=0; R1=1
 shot() { adb exec-out screencap -p > "shots/$1.png"; }
 tap() { python3 ci/tap.py "$@"; }
 

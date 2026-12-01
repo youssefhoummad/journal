@@ -47,8 +47,8 @@ jobs:
         include:
           - { device: phone,  lang: ar, profile: 'pixel_6' }
           - { device: phone,  lang: en, profile: 'pixel_6' }
-          - { device: tablet, lang: ar, profile: 'pixel_c' }
-          - { device: tablet, lang: en, profile: 'pixel_c' }
+          - { device: tablet, lang: ar, profile: 'Nexus 9' }
+          - { device: tablet, lang: en, profile: 'Nexus 9' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
