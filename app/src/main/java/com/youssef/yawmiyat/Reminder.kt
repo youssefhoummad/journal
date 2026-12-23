@@ -19,10 +19,17 @@ class ReminderReceiver : BroadcastReceiver() {
     }
 }
 
-/** Alarms are cleared by a reboot and by an app update: arm the reminder again. */
+/** Alarms are cleared by a reboot and by an app update, and they keep their
+ *  absolute time across a clock or timezone change: arm the reminder again in
+ *  every one of those cases, from the current local time. */
 class ReminderBootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        try { ReminderScheduler.schedule(context) } catch (_: Exception) {}
+        when (intent.action) {
+            Intent.ACTION_BOOT_COMPLETED,
+            Intent.ACTION_MY_PACKAGE_REPLACED,
+            Intent.ACTION_TIME_CHANGED,
+            Intent.ACTION_TIMEZONE_CHANGED -> try { ReminderScheduler.schedule(context) } catch (_: Exception) {}
+        }
     }
 }
 
@@ -34,20 +41,28 @@ object ReminderScheduler {
         PendingIntent.getBroadcast(c, 0, Intent(c, ReminderReceiver::class.java),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 
-    /** Next local occurrence of the configured time, today or tomorrow. */
-    private fun nextTrigger(c: Context): Long {
-        val mins = Prefs.reminderMinutes(c)
-        val cal = Calendar.getInstance().apply {
-            set(Calendar.HOUR_OF_DAY, mins / 60)
-            set(Calendar.MINUTE, mins % 60)
+    /** Next local occurrence of [minutes] on a day allowed by [dayMask] (bit 0 =
+     *  Sunday; 0 means every day), at or after [now]. Days are stepped with
+     *  Calendar.add(DAY_OF_YEAR), so a 23- or 25-hour clock-change day is handled
+     *  by the calendar and the alarm never lands an hour off. */
+    fun nextFire(now: Calendar, minutes: Int, dayMask: Int): Long {
+        val mask = if (dayMask == 0) 0x7F else dayMask
+        val c = (now.clone() as Calendar).apply {
+            set(Calendar.HOUR_OF_DAY, minutes / 60)
+            set(Calendar.MINUTE, minutes % 60)
             set(Calendar.SECOND, 0)
             set(Calendar.MILLISECOND, 0)
         }
-        if (cal.timeInMillis <= System.currentTimeMillis()) {
-            cal.add(Calendar.DAY_OF_YEAR, 1)
+        repeat(8) {
+            val bit = 1 shl (c.get(Calendar.DAY_OF_WEEK) - 1)
+            if (mask and bit != 0 && c.timeInMillis > now.timeInMillis) return c.timeInMillis
+            c.add(Calendar.DAY_OF_YEAR, 1)
         }
-        return cal.timeInMillis
+        return c.timeInMillis
     }
+
+    private fun nextTrigger(c: Context): Long =
+        nextFire(Calendar.getInstance(), Prefs.reminderMinutes(c), Prefs.reminderDays(c))
 
     fun schedule(c: Context) {
         val am = c.getSystemService(Context.ALARM_SERVICE) as AlarmManager

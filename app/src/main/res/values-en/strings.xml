@@ -156,7 +156,7 @@
     <string name="font_file_bad">Could not read the font file</string>
     <string name="about">About</string>
     <string name="about_sub">Version and build info</string>
-    <string name="version_line">Version 1.0</string>
+    <string name="version_line">Version %s</string>
     <string name="privacy_note">No internet, no accounts, no tracking. Your journal stays on your device.</string>
     <string name="ok">OK</string>
     <string name="section_security">Security</string>

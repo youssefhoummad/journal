@@ -189,16 +189,8 @@ class BlockRenderer(private val act: EditorActivity) {
                     b.items.forEachIndexed { ii, item -> box.addView(makeCheckRow(b, ii, item, box)) }
                 }
                 rebuildRows()
-                v.findViewById<TextView>(R.id.checkAdd).visibility =
-                    View.GONE
-                v.findViewById<TextView>(R.id.checkAdd).setOnClickListener {
-                    val blockIndex = act.note.blocks.indexOf(b)
-                    b.items.add(CheckItem("", false))
-                    act.pendingFocusBlock = blockIndex
-                    act.pendingFocusItem = b.items.size - 1
-                    act.rebuildBlocks()
-                    act.scheduleSnapshot()
-                }
+                // no "+ add item" row by design: a new item comes from Enter on the last one
+                v.findViewById<TextView>(R.id.checkAdd).visibility = View.GONE
                 v
             }
         }
@@ -320,18 +312,14 @@ class BlockRenderer(private val act: EditorActivity) {
         return row
     }
 
-    /** First strong character decides; no strong character (empty line) = RTL,
-     *  the app's default direction. */
+    /** Layout direction of one run: its first strong character, and for a run
+     *  with none (an empty line) the app's own direction - RTL in Arabic, LTR in
+     *  English, instead of always RTL. */
     private fun dirOf(s: String): Int {
-        for (c in s) {
-            when (Character.getDirectionality(c)) {
-                Character.DIRECTIONALITY_LEFT_TO_RIGHT -> return View.LAYOUT_DIRECTION_LTR
-                Character.DIRECTIONALITY_RIGHT_TO_LEFT,
-                Character.DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC -> return View.LAYOUT_DIRECTION_RTL
-                else -> {}
-            }
-        }
-        return View.LAYOUT_DIRECTION_RTL
+        val appDir = if (act.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_LTR)
+            TextDir.LTR else TextDir.RTL
+        return if (TextDir.of(s, appDir) == TextDir.LTR) View.LAYOUT_DIRECTION_LTR
+        else View.LAYOUT_DIRECTION_RTL
     }
 
     private fun styleCheckText(et: EditText, done: Boolean) {

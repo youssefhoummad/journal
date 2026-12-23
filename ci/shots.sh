@@ -66,4 +66,24 @@ else
   python3 ci/dims.py shots/14_rotated_calendar.png portrait
 fi
 rotate $R0
+
+if [ "$DEV" = phone ] && [ "$LANG_" = ar ]; then
+  # About shows the installed version, not a placeholder
+  tap tabSettings; sleep 1
+  python3 ci/tap.py --text 'حول التطبيق' || true
+  sleep 2
+  shot 16_about_version
+  adb shell input keyevent KEYCODE_BACK; sleep 1
+  # an emoji picked from the full picker: the entry keeps it and the card shows it
+  tap tabHome; sleep 1
+  tap fab; sleep 2
+  tap titleMood; sleep 3
+  python3 ci/tap.py --text '😀' || true
+  sleep 2
+  shot 17_editor_custom_mood
+  tap btnDone || adb shell input keyevent KEYCODE_BACK
+  sleep 3
+  shot 18_home_custom_mood
+fi
+
 tap tabSearch; sleep 1; shot 10_search

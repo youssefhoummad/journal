@@ -163,7 +163,7 @@
     <string name="font_file_bad">تعذر قراءة ملف الخط</string>
     <string name="about">حول التطبيق</string>
     <string name="about_sub">معلومات النسخة والتطوير</string>
-    <string name="version_line">الإصدار 1.0</string>
+    <string name="version_line">الإصدار %s</string>
     <string name="privacy_note">بلا إنترنت، بلا حسابات، بلا تتبع. يومياتك تبقى على جهازك فقط.</string>
     <string name="ok">حسنا</string>
     <string name="section_security">الأمان</string>

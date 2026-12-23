@@ -143,8 +143,11 @@ data class Note(
         return a.toString()
     }
 
-    fun isEmpty(): Boolean = title.isBlank() && mood < 0 && locLabel.isBlank() &&
-        !favorite && blocks.none { it.hasContent() }
+    /** True when the entry holds nothing the user chose. A mood counts as content,
+     *  whether it is one of the four faces ([mood]) or an emoji picked from the
+     *  full picker ([moodCustom]): a "how I feel today" entry must not be dropped. */
+    fun isEmpty(): Boolean = title.isBlank() && mood < 0 && moodCustom.isBlank() &&
+        locLabel.isBlank() && !favorite && blocks.none { it.hasContent() }
 
     fun charCount(): Int {
         var n = 0

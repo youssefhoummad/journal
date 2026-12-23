@@ -105,6 +105,16 @@ object MediaFiles {
         return bmp
     }
 
+    /** Card thumbnails are cached per source file under cacheDir/thumbs: drop the
+     *  entries whose photo or drawing is gone, so the cache cannot grow forever. */
+    private fun pruneThumbs(c: Context) {
+        val alive = dir(c).listFiles()?.mapTo(HashSet<String>()) { it.name } ?: return
+        java.io.File(c.cacheDir, "thumbs").listFiles()?.forEach { f ->
+            val src = f.name.substringBefore('@')
+            if (src.isNotEmpty() && src !in alive) f.delete()
+        }
+    }
+
     fun gc(c: Context, db: Db) {
         try {
             val used = mutableSetOf<String>()
@@ -122,6 +132,7 @@ object MediaFiles {
             if (used.isEmpty()) return
             val files = dir(c).listFiles()?.map { it.name to it.lastModified() } ?: emptyList()
             GcPolicy.deletable(files, used, System.currentTimeMillis()).forEach { file(c, it).delete() }
+            pruneThumbs(c)
         } catch (_: Exception) {}
     }
 }

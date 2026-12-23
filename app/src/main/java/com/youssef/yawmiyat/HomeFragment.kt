@@ -7,7 +7,6 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -38,7 +37,11 @@ class HomeFragment : Fragment(), Reloadable {
 
     override fun reload() {
         val ctx = context ?: return
-        view?.findViewById<TextView>(R.id.homeGreeting)?.setText(Fmt.greetingRes(Calendar.getInstance().get(Calendar.HOUR_OF_DAY)))
+        // the screen can stay alive past midnight (or be resumed the next day):
+        // date and greeting are both recomputed, not only set once in onViewCreated
+        val now = Calendar.getInstance()
+        view?.findViewById<TextView>(R.id.homeDate)?.text = Fmt.dayHeader(now.timeInMillis)
+        view?.findViewById<TextView>(R.id.homeGreeting)?.setText(Fmt.greetingRes(now.get(Calendar.HOUR_OF_DAY)))
         lifecycleScope.launch {
             val list = withContext(Dispatchers.IO) { Db.get(ctx).listNotes() }
             adapter.submit(list)

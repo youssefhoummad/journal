@@ -11,8 +11,8 @@ android {
         applicationId "com.temzit.journal"
         minSdk 26
         targetSdk 34
-        versionCode 34
-        versionName "1.33"
+        versionCode 35
+        versionName "1.34"
     }
 
     // Signing config lives in keystore.properties at the project root

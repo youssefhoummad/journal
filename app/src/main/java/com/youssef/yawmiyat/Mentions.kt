@@ -327,7 +327,7 @@ object Mentions {
                 }
                 dismissSuggestions()
             }
-            if (p.isShowing) p.show() else p.show()
+            p.show()
         } catch (_: Exception) { dismissSuggestions() }
     }
 
@@ -453,17 +453,6 @@ object Mentions {
         if (people.isNotEmpty()) out.add(people.removeAt(0))
         for (x in people + tags) { if (out.size >= 3) break; out.add(x) }
         return out.take(3)
-    }
-
-    /** One short line for the home card: tags first, then people. */
-    fun cardLine(ctx: Context, n: Note): String {
-        val tags = LinkedHashSet<String>(); val people = LinkedHashSet<String>()
-        for (b in n.blocks) if (b is Block.Text) for (r in b.spans) {
-            val (kind, id) = parseKey(r.kind) ?: continue
-            val l = label(ctx, kind, id) ?: continue
-            if (kind == TAG) tags.add(l) else people.add("@$l")
-        }
-        return (tags + people).joinToString("  ")
     }
 
     // ------------------------------------------------------------ markdown

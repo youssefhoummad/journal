@@ -3,7 +3,6 @@ package com.youssef.yawmiyat
 import android.content.Context
 import android.content.res.Configuration
 import android.view.ContextThemeWrapper
-import java.util.Locale
 
 /** Context for date/time pickers: Western digits (0-9) even when the app is in Arabic. */
 object PickerCtx {

@@ -446,13 +446,7 @@ class SettingsFragment : Fragment(), Reloadable {
         }
         valueViews["remtime"]?.text = formatTime(Prefs.reminderMinutes(ctx))
         valueViews["remdays"]?.text = daysSummary()
-        valueViews["theme"]?.text = when (Prefs.theme(ctx)) {
-            "light" -> getString(R.string.theme_light)
-            "dark" -> getString(R.string.theme_dark)
-            else -> getString(R.string.theme_system)
-        }
         valueViews["lang"]?.text = if (Prefs.lang(ctx) == "en") "English" else "العربية"
-        valueViews["font"]?.text = "${Prefs.run { FontScale.percent(ctx) }}%"
     }
 
     private fun formatTime(mins: Int): String = Fmt.timeOfMinutes(mins)
@@ -583,20 +577,6 @@ class SettingsFragment : Fragment(), Reloadable {
 
     // ----- display -----
 
-    private fun pickTheme() {
-        val ctx = context ?: return
-        val names = arrayOf(getString(R.string.theme_system), getString(R.string.theme_light), getString(R.string.theme_dark))
-        val keys = arrayOf("system", "light", "dark")
-        val cur = keys.indexOf(Prefs.theme(ctx)).coerceAtLeast(0)
-        val d = AlertDialog.Builder(ctx)
-            .setTitle(R.string.theme)
-            .setSingleChoiceItems(names, cur) { dlg, which ->
-                Prefs.setTheme(ctx, keys[which])
-                dlg.dismiss()
-            }.show()
-        Accent.tintDialog(d)
-    }
-
     private fun pickLang() {
         val ctx = context ?: return
         val names = arrayOf("العربية", "English")
@@ -614,71 +594,17 @@ class SettingsFragment : Fragment(), Reloadable {
         Accent.tintDialog(d)
     }
 
-    private fun fontDialog() {
-        val ctx = context ?: return
-        val dp = resources.displayMetrics.density
-        val col = LinearLayout(ctx).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding((22 * dp).toInt(), (10 * dp).toInt(), (22 * dp).toInt(), 0)
-        }
-        val fonts = listOf(FontScale.FONT_DEFAULT to R.string.font_system,
-            FontScale.FONT_SERIF to R.string.font_serif,
-            FontScale.FONT_MONO to R.string.font_mono,
-            FontScale.FONT_FILE to R.string.font_custom)
-        val rg = RadioGroup(ctx)
-        val cur = FontScale.fontName(ctx)
-        fonts.forEach { (key, label) ->
-            rg.addView(RadioButton(ctx).apply {
-                setText(label)
-                tag = key
-                isChecked = key == cur
-                setTextColor(ContextCompat.getColor(ctx, R.color.text_main))
-            })
-        }
-        col.addView(rg)
-        val sizeLabel = TextView(ctx).apply {
-            setTextColor(ContextCompat.getColor(ctx, R.color.text_secondary))
-            textSize = 13f
-        }
-        val seek = SeekBar(ctx).apply {
-            max = FontScale.PCT_MAX - FontScale.PCT_MIN
-            progress = FontScale.percent(ctx) - FontScale.PCT_MIN
-        }
-        fun upd() {
-            sizeLabel.text = getString(R.string.font_size) + ": " +
-                (seek.progress + FontScale.PCT_MIN) + "%"
-        }
-        upd()
-        col.addView(sizeLabel)
-        col.addView(seek)
-        val d = AlertDialog.Builder(ctx)
-            .setTitle(R.string.font_face)
-            .setView(col)
-            .setPositiveButton(R.string.ok) { _, _ ->
-                val sel = rg.checkedRadioButtonId
-                val rb = rg.findViewById<RadioButton>(sel)
-                val key = rb?.tag as? String ?: FontScale.FONT_DEFAULT
-                if (key == FontScale.FONT_FILE && !FontScale.hasCustomFile(ctx)) {
-                    fontPick.launch("*/*")
-                } else {
-                    ctx.getSharedPreferences("settings", 0).edit().putString("font", key).apply()
-                }
-                ctx.getSharedPreferences("settings", 0).edit()
-                    .putInt("fontsize", seek.progress + FontScale.PCT_MIN).apply()
-                refreshValues()
-                FontScale.applyTree(ctx, activity?.window?.decorView)
-                (activity as? MainActivity)?.let { buildRows(); FontScale.applyTree(ctx, it.window.decorView) }
-            }
-            .setNegativeButton(R.string.cancel, null)
-            .show()
-        Accent.tintDialog(d)
-    }
+    /** Installed versionName, read from the package (1.0 was a placeholder). */
+    private fun versionName(): String = try {
+        val ctx = requireContext()
+        ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName ?: ""
+    } catch (_: Exception) { "" }
 
     private fun aboutDialog() {
         val ctx = context ?: return
         val d = AlertDialog.Builder(ctx)
             .setTitle(R.string.app_name)
-            .setMessage(getString(R.string.version_line) + "\n\n" + getString(R.string.privacy_note))
+            .setMessage(getString(R.string.version_line, versionName()) + "\n\n" + getString(R.string.privacy_note))
             .setPositiveButton(R.string.ok, null)
             .show()
         Accent.tintDialog(d)

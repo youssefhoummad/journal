@@ -58,7 +58,9 @@ class EntryAdapter(
         FontScale.applyTree(h.itemView.context, h.itemView)
 
         val meta = StringBuilder()
-        if (n.mood in 0..3) meta.append(Moods.emoji(n.mood)).append("  ")
+        // the emoji picked from the full picker wins over the quick face
+        val moodEm = Moods.display(n)
+        if (moodEm.isNotEmpty()) meta.append(moodEm).append("  ")
         val loc = if (n.hasLoc) "📍 " + n.locLabel.ifBlank { " " } else null
         meta.append(Mentions.cardItems(h.itemView.context, n, loc).joinToString("  "))
         if (n.favorite) meta.append("  ❤")

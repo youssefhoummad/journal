@@ -117,7 +117,8 @@ object Markdown {
         val sb = StringBuilder()
         if (n.title.isNotBlank()) sb.append("# ").append(n.title.trim()).append("\n\n")
         sb.append("_").append(Fmt.entryFull(n.entryDate)).append("_")
-        if (n.mood in 0..3) sb.append(" · ").append(Moods.emoji(n.mood))
+        val moodEm = Moods.display(n)
+        if (moodEm.isNotEmpty()) sb.append(" · ").append(moodEm)
         if (n.locLabel.isNotBlank()) sb.append(" · 📍 ").append(n.locLabel)
         sb.append("\n\n")
         for (b in n.blocks) {
@@ -197,7 +198,7 @@ object Markdown {
     private val metaDateRe = Regex("(\\d{1,2}) (\\S+) (\\d{4}) · (\\d{1,2}):(\\d{2})(?: (ص|م|AM|PM))?")
 
     /** The date line written by [toMarkdown]: restores date, mood and place. */
-    private fun applyMetaLine(note: Note, line: String): Boolean {
+    internal fun applyMetaLine(note: Note, line: String): Boolean {
         val m = metaLineRe.find(line) ?: return false
         val dm = metaDateRe.find(m.groupValues[1]) ?: return false
         val mon = Fmt.monthIndex(dm.groupValues[2])
@@ -218,6 +219,9 @@ object Markdown {
             val mi = Moods.EMOJIS.indexOf(t)
             if (mi >= 0) note.mood = mi
             else if (t.startsWith("📍")) { note.hasLoc = true; note.locLabel = t.removePrefix("📍").trim() }
+            // a token with no letters or digits is the emoji picked from the full
+            // picker (a place name that itself contains " · " stays a place name)
+            else if (t.none { it.isLetterOrDigit() }) { note.mood = -1; note.moodCustom = t }
         }
         return true
     }
