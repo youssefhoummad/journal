@@ -68,8 +68,10 @@ fi
 rotate $R0
 
 if [ "$DEV" = phone ] && [ "$LANG_" = ar ]; then
-  # About shows the installed version, not a placeholder
+  # About shows the installed version, not a placeholder (the row is last, so scroll to it)
   tap tabSettings; sleep 1
+  adb shell input swipe 540 1900 540 700 300; sleep 1
+  adb shell input swipe 540 1900 540 700 300; sleep 1
   python3 ci/tap.py --text 'حول التطبيق' || true
   sleep 2
   shot 16_about_version
